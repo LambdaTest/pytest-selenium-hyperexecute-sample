@@ -19,7 +19,7 @@ class TestLink:
     def test_input_forms(self, driver):
         action = ActionChains(driver)
         wait = WebDriverWait(driver, 5)
-        driver.get('https://www.lambdatest.com/selenium-playground/')
+        driver.get('https://www.testmuai.com/selenium-playground/')
 
         element = driver.find_element(By.XPATH, "//a[.='Input Form Submit']")
         element.click()
@@ -78,7 +78,7 @@ class TestLink:
         # A wait of 5 seconds is added later in case the WebElements are loaded dynamically
         wait = WebDriverWait(driver, 5)
 
-        driver.get('https://www.lambdatest.com/selenium-playground/input-form-demo')
+        driver.get('https://www.testmuai.com/selenium-playground/input-form-demo')
 
        
         # wait.until(EC.element_to_be_clickable(element)).click()
