@@ -17,14 +17,12 @@ env:
  TARGET_OS: MacOS Catalina
 
 # Dependency caching for Windows
-cacheKey: '{{ checksum "requirements.txt" }}'
+cacheKey: 'mac-{{ checksum "requirements.txt" }}'
 cacheDirectories:
   - CacheDir
 pre:
   - pip install py
   - pip3 install -r requirements.txt --cache-dir CacheDir
-post:
-  - cat yaml/mac/pytest_hyperexecute_autosplit_sample.yaml
 
 runtime:
   language: python
