@@ -24,7 +24,7 @@ env:
 #  PAT: ${{ .secrets.testKey }}
  TARGET_OS: LINUX
 
-cacheKey: '{{ checksum "requirements.txt" }}'
+cacheKey: '${matrix.os}-{{ checksum "requirements.txt" }}'
 cacheDirectories:
   - CacheDir
 pre:
