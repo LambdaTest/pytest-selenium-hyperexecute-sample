@@ -35,7 +35,7 @@ pre:
 
 runtime:
   language: python
-  version: "3"
+  version: "3.10"
 
 uploadArtefacts:
   - name: TestReports
@@ -53,6 +53,6 @@ testDiscovery:
   mode: remote
   command: grep -nri 'class' tests -ir --include=\*.py | sed 's/:.*//'
 
-testRunnerCommand: pytest -s  --verbose --html=reports/report.html $test
+testRunnerCommand: python -m pytest -s  --verbose --html=reports/report.html $test
 
 jobLabel: [selenium-pytest, hybrid]
