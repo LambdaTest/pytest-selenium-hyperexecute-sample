@@ -16,14 +16,12 @@ env:
 #  PAT: ${{ .secrets.testKey }}
  TARGET_OS: Windows 10
 
-cacheKey: '{{ checksum "requirements.txt" }}'
+cacheKey: 'win-{{ checksum "requirements.txt" }}'
 cacheDirectories:
   - CacheDir
 pre:
   - pip install py
   - pip3 install -r requirements.txt --cache-dir CacheDir
-post:
-  - cat yaml/win/pytest_hyperexecute_matrix_sample.yaml
 
 runtime:
   language: python
