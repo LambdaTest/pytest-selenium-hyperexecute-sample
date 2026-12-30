@@ -32,7 +32,6 @@ def driver(request):
         command_executor=selenium_endpoint,
         options=options
     )
-    browser.implicitly_wait(10)
     yield browser
 
     def fin():
