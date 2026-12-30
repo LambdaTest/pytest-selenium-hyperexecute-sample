@@ -1,5 +1,4 @@
 import pytest
-from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -21,7 +20,7 @@ def open_todo_app(driver):
 
 @pytest.mark.usefixtures('driver')
 class TestLink:
-    def test_title(self, driver):
+    def test_check_items(self, driver):
         open_todo_app(driver)
         driver.find_element(By.NAME, "li1").click()
         driver.find_element(By.NAME, "li2").click()
