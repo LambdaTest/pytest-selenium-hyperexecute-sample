@@ -14,21 +14,19 @@ maxRetries: 1
 
 env:
 #  PAT: ${{ .secrets.testKey }}
- TARGET_OS: MacOS Catalina
+ TARGET_OS: macOS Sonoma
 
 # Dependency caching for Windows
-cacheKey: '{{ checksum "requirements.txt" }}'
+cacheKey: 'mac-{{ checksum "requirements.txt" }}'
 cacheDirectories:
   - CacheDir
 pre:
   - pip install py
   - pip3 install -r requirements.txt --cache-dir CacheDir
-post:
-  - cat yaml/mac/pytest_hyperexecute_matrix_sample.yaml
 
 runtime:
   language: python
-  version: "3"
+  version: "3.11"
 
 mergeArtifacts: true
 

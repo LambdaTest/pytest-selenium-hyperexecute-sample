@@ -24,7 +24,7 @@ env:
 #  PAT: ${{ .secrets.testKey }}
  TARGET_OS: LINUX
 
-cacheKey: '{{ checksum "requirements.txt" }}'
+cacheKey: '${matrix.os}-{{ checksum "requirements.txt" }}'
 cacheDirectories:
   - CacheDir
 pre:
@@ -35,7 +35,7 @@ pre:
 
 runtime:
   language: python
-  version: "3"
+  version: "3.11"
 
 uploadArtefacts:
   - name: TestReports
@@ -53,6 +53,6 @@ testDiscovery:
   mode: remote
   command: grep -nri 'class' tests -ir --include=\*.py | sed 's/:.*//'
 
-testRunnerCommand: pytest -s  --verbose --html=reports/report.html $test
+testRunnerCommand: python -m pytest -s  --verbose --html=reports/report.html $test
 
 jobLabel: [selenium-pytest, hybrid]

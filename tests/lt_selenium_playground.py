@@ -3,13 +3,10 @@ from selenium import webdriver
 import sys
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.keys import Keys
-from time import sleep
-from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import os
-import time
 from selenium.webdriver.support.ui import Select
 
 @pytest.mark.usefixtures('driver')
@@ -17,12 +14,16 @@ class TestLink:
 
     @pytest.mark.order(1)
     def test_input_forms(self, driver):
-        action = ActionChains(driver)
-        wait = WebDriverWait(driver, 5)
-        driver.get('https://www.lambdatest.com/selenium-playground/')
+        wait = WebDriverWait(driver, 30)
+        driver.get('https://www.testmuai.com/selenium-playground/')
 
-        element = driver.find_element(By.XPATH, "//a[.='Input Form Submit']")
-        element.click()
+        wait.until(EC.element_to_be_clickable((By.XPATH, "//a[.='Input Form Submit']"))).click()
+
+        # The page is server-rendered: wait until React has attached the submit handler,
+        # otherwise submitting just reloads the page.
+        WebDriverWait(driver, 30).until(lambda d: d.execute_script(
+            "const e = document.querySelector('#seleniumform');"
+            "return !!e && Object.keys(e).some(k => k.startsWith('__reactProps'));"))
 
         URL = driver.current_url
         # Print the current URL, assert if required
@@ -65,25 +66,9 @@ class TestLink:
         submit_button = driver.find_element(By.CSS_SELECTOR, "#seleniumform > div.text-right.mt-20 > button")
         submit_button.click()
 
-        # Assert if the page contains a certain text
-        assert driver.page_source.find("Thanks for contacting us, we will get back to you shortly")
+        # The success message is in the page but hidden until the form is submitted
+        message = WebDriverWait(driver, 20).until(
+            EC.visibility_of_element_located((By.CSS_SELECTOR, ".success-msg"))).text
+        assert "Thanks for contacting us, we will get back to you shortly" in message
 
         print("Input Form Demo complete")
-
-        print(driver.find_element(By.TAG_NAME,'title').is_displayed())
-
-    @pytest.mark.order(2)
-    def test_progress_bars(self, driver):
-        action = ActionChains(driver)
-        # A wait of 5 seconds is added later in case the WebElements are loaded dynamically
-        wait = WebDriverWait(driver, 5)
-
-        driver.get('https://www.lambdatest.com/selenium-playground/input-form-demo')
-
-       
-        # wait.until(EC.element_to_be_clickable(element)).click()
-
-        # Click on the Drag & Drop Sliders
-        
-        time.sleep(10)
-        print("Progress Bar Test Complete")

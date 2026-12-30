@@ -15,18 +15,16 @@ env:
 #  PAT: ${{ .secrets.testKey }}
  TARGET_OS: LINUX
 
-cacheKey: '{{ checksum "requirements.txt" }}'
+cacheKey: 'linux-{{ checksum "requirements.txt" }}'
 cacheDirectories:
   - CacheDir
 pre:
   - pip install py
   - pip3 install -r requirements.txt --cache-dir CacheDir
-post:
-  - cat yaml/linux/pytest_hyperexecute_matrix_sample.yaml
 
 runtime:
   language: python
-  version: "3"
+  version: "3.11"
 
 mergeArtifacts: true
 
